@@ -53,10 +53,6 @@ stdenv.mkDerivation (finalAttrs: {
   __structuredAttrs = true;
 
   postPatch = ''
-    substituteInPlace apps/web/vite.config.ts \
-      --replace-fail 'const host = explicitHost || "localhost";' \
-                     'const host = explicitHost || "127.0.0.1";'
-
     mkdir -p .generated/third-party-licenses/spdx/v3.28.0
     cp ${spdxLicenseData}/json/details/*.json \
       .generated/third-party-licenses/spdx/v3.28.0/

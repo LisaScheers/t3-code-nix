@@ -59,7 +59,8 @@ jobs:
           for package in $CLIENTS $SERVERS; do
             attributes+=(".#packages.$SYSTEM.$package")
           done
-          nix build --no-link "${attributes[@]}"
+          # macOS runners intermittently fail Nix writes with ENOBUFS; finished paths are reused on retry.
+          nix build --no-link "${attributes[@]}" || nix build --no-link "${attributes[@]}"
       - name: Check recorded versions
         env:
           CLIENTS: ${{ matrix.clients }}
@@ -151,4 +152,11 @@ jobs:
           GH_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_SHA: ${{ github.event.pull_request.head.sha }}
-        run: gh pr merge "$PR_NUMBER" --squash --match-head-commit "$PR_SHA"
+        run: |
+          # A newer push to the update branch starts its own check run, which merges instead.
+          head="$(gh pr view "$PR_NUMBER" --json headRefOid --jq .headRefOid)"
+          if [[ "$head" != "$PR_SHA" ]]; then
+            echo "Pull request head moved to $head; leaving the merge to its check run."
+            exit 0
+          fi
+          gh pr merge "$PR_NUMBER" --squash --match-head-commit "$PR_SHA"
