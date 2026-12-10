@@ -96,8 +96,8 @@ stdenv.mkDerivation (finalAttrs: {
       pnpmWorkspaces
       ;
     fetcherVersion = 4;
-    # pnpm 12 creates an unused global-store directory only on macOS.
-    preFixup = ''rm -rf "$storePath/v11/links"'';
+    # pnpm 12 creates macOS-only global-store and APFS clone-cache directories.
+    preFixup = ''rm -rf "$storePath/v11/links" "$storePath/v11/dir-clone-cache"'';
     hash = release.pnpmHash;
   };
 

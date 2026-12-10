@@ -139,7 +139,7 @@ pkgs.fetchPnpmDeps {
   pname = "t3code-source";
   version = "${version}";
   fetcherVersion = 4;
-  preFixup = ''rm -rf "\$storePath/v11/links"'';
+  preFixup = ''rm -rf "\$storePath/v11/links" "\$storePath/v11/dir-clone-cache"'';
   pnpmWorkspaces = [
     "@t3tools/monorepo"
     "t3..."

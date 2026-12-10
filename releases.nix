@@ -4,7 +4,7 @@
     version = "0.1.15";
     tag = "v0.1.15";
     srcHash = "sha256-Xuey54cYbOaXg3RCbqgC+3+DKx/f56zhJ5CGxtPRR+I=";
-    pnpmHash = "sha256-vJsMLPU6oUCcQ7SRJyCrnzGaBy5fjbC8DOC9lPfQsjM=";
+    pnpmHash = "sha256-x8MQU193jajSmx6WjkiFnVjX7JNHQsqX02DTTE8OJMc=";
     cargoHash = "sha256-QartZALjE2BxgfKcV3CJjtG6oSNE/Vcbz2ESx1UrRbk=";
     pnpmVersion = "12.26.0";
     electronVersion = "44.10.1";
@@ -52,7 +52,7 @@
     version = "0.1.16-nightly.20261210.5992";
     tag = "v0.1.16-nightly.20261210.5992";
     srcHash = "sha256-HTchzvtkyHipdrIMLmuMrez/TGhP3aNzrdqs+Z+t70Y=";
-    pnpmHash = "sha256-vJsMLPU6oUCcQ7SRJyCrnzGaBy5fjbC8DOC9lPfQsjM=";
+    pnpmHash = "sha256-x8MQU193jajSmx6WjkiFnVjX7JNHQsqX02DTTE8OJMc=";
     cargoHash = "sha256-QartZALjE2BxgfKcV3CJjtG6oSNE/Vcbz2ESx1UrRbk=";
     pnpmVersion = "12.26.0";
     electronVersion = "44.10.1";
