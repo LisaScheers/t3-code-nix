@@ -145,9 +145,9 @@ GitHub release tag match and all expected desktop artifacts exist.
 
 Prebuilt clients repackage the immutable GitHub release assets. Prebuilt
 servers repackage the self-contained CLI archives from the same GitHub release.
-Source packages fetch the matching Git tag and use pinned pnpm, Cargo, Node,
-and Electron inputs from Nixpkgs. Client and server selectors share the
-expensive source build and resource-monitor derivation.
+Source packages fetch the matching Git tag and use the pinned pnpm release
+binary with Cargo, Node, and Electron inputs from Nixpkgs. Client and server
+selectors share the expensive source build and resource-monitor derivation.
 
 Source-built macOS applications are unsigned. Source builds also omit
 upstream's private release credentials and production cloud configuration, so

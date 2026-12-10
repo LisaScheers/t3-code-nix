@@ -114,11 +114,19 @@ prefetch_pnpm_hash() {
   local version="$1"
   local source_hash="$2"
   local pnpm_version="$3"
+  local pnpm_assets_json="$4"
   local expression
   expression="$(cat <<EOF
 let
   flake = builtins.getFlake ("path:" + ${repo_root_json});
   pkgs = import flake.inputs.nixpkgs.outPath { system = builtins.currentSystem; };
+  pnpm = pkgs.callPackage (flake.outPath + "/packages/source/pnpm.nix") {
+    release = {
+      version = "${version}";
+      pnpmVersion = "${pnpm_version}";
+      pnpm = builtins.fromJSON ${pnpm_assets_json};
+    };
+  };
   src = pkgs.fetchFromGitHub {
     owner = "pingdotgg";
     repo = "t3code";
@@ -127,10 +135,9 @@ let
   };
 in
 pkgs.fetchPnpmDeps {
-  inherit src;
+  inherit src pnpm;
   pname = "t3code-source";
   version = "${version}";
-  pnpm = pkgs.pnpm_${pnpm_version%%.*};
   fetcherVersion = 4;
   preFixup = ''rm -rf "\$storePath/v11/links"'';
   pnpmWorkspaces = [
@@ -240,8 +247,24 @@ for channel in "${channels[@]}"; do
   package_json="$(curl_json "https://raw.githubusercontent.com/pingdotgg/t3code/$tag/package.json")"
   desktop_package_json="$(curl_json "https://raw.githubusercontent.com/pingdotgg/t3code/$tag/apps/desktop/package.json")"
   pnpm_version="$(jq -r '.packageManager | sub("^pnpm@"; "")' <<<"$package_json")"
+  pnpm_release="$(curl_github_json "https://api.github.com/repos/pnpm/pnpm/releases/tags/v$pnpm_version")"
+  darwin_pnpm="$(asset_record "$pnpm_release" "pnpm-darwin-arm64.tar.gz")"
+  arm_linux_pnpm="$(asset_record "$pnpm_release" "pnpm-linux-arm64-musl.tar.gz")"
+  linux_pnpm="$(asset_record "$pnpm_release" "pnpm-linux-x64-musl.tar.gz")"
+  pnpm_assets="$(
+    jq -n \
+      --argjson darwin "$darwin_pnpm" \
+      --argjson armLinux "$arm_linux_pnpm" \
+      --argjson linux "$linux_pnpm" \
+      '{
+        "aarch64-darwin": $darwin,
+        "aarch64-linux": $armLinux,
+        "x86_64-linux": $linux
+      }'
+  )"
+  pnpm_assets_nix_json="$(jq -Rn --arg value "$pnpm_assets" '$value')"
   electron_version="$(jq -r '.dependencies.electron' <<<"$desktop_package_json")"
-  pnpm_hash="$(prefetch_pnpm_hash "$version" "$source_hash" "$pnpm_version")"
+  pnpm_hash="$(prefetch_pnpm_hash "$version" "$source_hash" "$pnpm_version" "$pnpm_assets_nix_json")"
   cargo_hash="$(prefetch_cargo_hash "$version" "$source_hash")"
 
   record="$(
@@ -253,6 +276,7 @@ for channel in "${channels[@]}"; do
       --arg cargoHash "$cargo_hash" \
       --arg pnpmVersion "$pnpm_version" \
       --arg electronVersion "$electron_version" \
+      --argjson pnpm "$pnpm_assets" \
       --argjson darwin "$darwin_asset" \
       --argjson linux "$linux_asset" \
       --argjson darwinServer "$darwin_server" \
@@ -266,6 +290,7 @@ for channel in "${channels[@]}"; do
         cargoHash: $cargoHash,
         pnpmVersion: $pnpmVersion,
         electronVersion: $electronVersion,
+        pnpm: $pnpm,
         client: {
           "aarch64-darwin": $darwin,
           "x86_64-linux": $linux
@@ -294,6 +319,14 @@ jq -j '
     "  cargoHash = \($release.cargoHash | @json);\n" +
     "  pnpmVersion = \($release.pnpmVersion | @json);\n" +
     "  electronVersion = \($release.electronVersion | @json);\n" +
+    "  pnpm = {\n" +
+    ($release.pnpm | to_entries | map(
+      "    \(.key | @json) = {\n" +
+      "      url = \(.value.url | @json);\n" +
+      "      hash = \(.value.hash | @json);\n" +
+      "    };\n"
+    ) | join("")) +
+    "  };\n" +
     "  client = {\n" +
     "    \"aarch64-darwin\" = {\n" +
     "      url = " + ($release.client["aarch64-darwin"].url | @json) + ";\n" +
