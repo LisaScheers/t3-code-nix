@@ -49,9 +49,9 @@
   };
 
   nightly = {
-    version = "0.1.17-nightly.20261218.6399";
-    tag = "v0.1.17-nightly.20261218.6399";
-    srcHash = "sha256-ZWkaEW7zatATiMfZhmGuH0Sii8xG89jYrYaqLtzTaxc=";
+    version = "0.1.17-nightly.20261218.6412";
+    tag = "v0.1.17-nightly.20261218.6412";
+    srcHash = "sha256-r/vFliriFytyOmA0auHlLtHol1JdAEbiV6Hp6fbVr74=";
     pnpmHash = "sha256-WWDwW/rusCKN5ymguzgqCKStyGlriomhd5ZuKm7QGGQ=";
     cargoHash = "sha256-QartZALjE2BxgfKcV3CJjtG6oSNE/Vcbz2ESx1UrRbk=";
     pnpmVersion = "12.26.0";
@@ -72,26 +72,26 @@
     };
     client = {
       "aarch64-darwin" = {
-        url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.17-nightly.20261218.6399/T3-Code-0.1.17-nightly.20261218.6399-arm64.zip";
-        hash = "sha256-Ia1oAVikJhHpOaHZzcftnvxNQXSA0SJ3RI1ZOBNxffw=";
+        url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.17-nightly.20261218.6412/T3-Code-0.1.17-nightly.20261218.6412-arm64.zip";
+        hash = "sha256-HsK6m789938jwdFnsNOnZNU82Xq9X8R+uYom2XOUeME=";
       };
       "x86_64-linux" = {
-        url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.17-nightly.20261218.6399/T3-Code-Nightly-x86_64.AppImage";
-        hash = "sha256-yzNwroV/4UK4qeqbbxtua6Db3XrBMzEzs+Qnbkkl/mY=";
+        url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.17-nightly.20261218.6412/T3-Code-Nightly-x86_64.AppImage";
+        hash = "sha256-FaPVmVFuuNb5JMdbgY0v8zKGqwwpY32OFdVZBggaTXM=";
       };
     };
     server = {
       "aarch64-darwin" = {
-        url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.17-nightly.20261218.6399/t3-0.1.17-nightly.20261218.6399-darwin-arm64.tar.gz";
-        hash = "sha256-9EBbtsHhScZqmQCbLXINKpoDihJeCF44+uSV3aFe0/s=";
+        url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.17-nightly.20261218.6412/t3-0.1.17-nightly.20261218.6412-darwin-arm64.tar.gz";
+        hash = "sha256-RfIqtP22iwG7ONa3XJIK5xxmSl9Myj1APVNxz+kuoW0=";
       };
       "aarch64-linux" = {
-        url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.17-nightly.20261218.6399/t3-0.1.17-nightly.20261218.6399-linux-arm64.tar.gz";
-        hash = "sha256-irzsoXwRm//MGHWkFdAcwU+++NO6gfo3Dux8d1Y2pmw=";
+        url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.17-nightly.20261218.6412/t3-0.1.17-nightly.20261218.6412-linux-arm64.tar.gz";
+        hash = "sha256-8BeZC+0efYk+faFCg8t+HpQ1XfzKoDKffvDM5Wxv8ZI=";
       };
       "x86_64-linux" = {
-        url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.17-nightly.20261218.6399/t3-0.1.17-nightly.20261218.6399-linux-x64.tar.gz";
-        hash = "sha256-UbL5gFIBChxKDfsS3WujAeZA64WgrfXPLUrdjwzsl5A=";
+        url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.17-nightly.20261218.6412/t3-0.1.17-nightly.20261218.6412-linux-x64.tar.gz";
+        hash = "sha256-c760c+se/8XJIV+mOuzWu8Y8DoLv62kHeXeAvuuq+yE=";
       };
     };
   };
