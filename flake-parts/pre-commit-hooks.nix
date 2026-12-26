@@ -20,7 +20,8 @@
             nil.enable = true; # Nix Language server, an incremental analysis assistant for writing in Nix.
             markdownlint.enable = true; # Markdown lint tool
 
-            commitizen.enable = true; # Commitizen is release management tool designed for teams.
+            # Disabled while commitizen 4.19.4 in nixos-unstable fails to build against deprecated 3.x / pytest 9.2.
+            # commitizen.enable = true;
             editorconfig-checker.enable = true; # A tool to verify that your files are in harmony with your .editorconfig
             # actionlint.enable = true; # GitHub workflows linting
             # typos.enable = true; # Source code spell checker
